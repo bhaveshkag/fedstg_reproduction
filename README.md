@@ -78,7 +78,7 @@ pip install -r requirements.txt
 *Format: `Accuracy % (Forgetting Measure)` — Lower forgetting indicates stronger retention of global knowledge.*
 
 | Methods | MNIST | CIFAR-10 (\(\alpha = 0.1\)) | CIFAR-10 (\(\alpha = 0.3\)) | CIFAR-10 (\(\alpha = 0.5\)) | CIFAR-100 (\(\alpha = 0.1\)) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | :---: | :---: | :---: | :---: | :---: |
 | **FedAvg** | 77.97 *(0.2191)* | 35.37 *(0.6357)* | 49.68 *(0.4318)* | 55.60 *(0.3308)* | 32.19 *(0.3463)* |
 | **FedProx** | 65.81 *(0.3413)* | 34.29 *(0.6300)* | 41.77 *(0.4743)* | 44.40 *(0.4135)* | 29.48 *(0.2000)* |
 | **SCAFFOLD** | 79.98 *(0.1994)* | 36.03 *(0.6295)* | 50.17 *(0.4261)* | 55.33 *(0.3324)* | 32.35 *(0.3507)* |
@@ -93,7 +93,7 @@ pip install -r requirements.txt
 *Number of communication rounds required to reach the target accuracy (`N/A` indicates target was not reached within 100 rounds).*
 
 | Methods | MNIST | CIFAR-10 (\(\alpha = 0.1\)) | CIFAR-10 (\(\alpha = 0.3\)) | CIFAR-10 (\(\alpha = 0.5\)) | CIFAR-100 (\(\alpha = 0.1\)) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | :---: | :---: | :---: | :---: | :---: |
 | **FedAvg** | 100 | 100 | 100 | 100 | 100 |
 | **FedProx** | N/A | 91 | N/A | N/A | N/A |
 | **SCAFFOLD** | 41 | 94 | 59 | 62 | 90 |
