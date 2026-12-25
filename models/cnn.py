@@ -46,6 +46,15 @@ class CNN(nn.Module):
             nn.Linear(512, num_classes)
         )
 
-    def forward(self, x):
+
+    def extract_features(self, x):
         x = self.features(x)
-        return self.classifier(x)
+        x = self.classifier[0](x)  # Flatten
+        x = self.classifier[1](x)  # Linear: 512 features
+        x = self.classifier[2](x)  # ReLU
+        return x
+
+    def forward(self, x):
+        x = self.extract_features(x)
+        return self.classifier[3](x)
+

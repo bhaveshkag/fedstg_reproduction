@@ -19,9 +19,9 @@ torch.set_num_threads(8)
 torch.set_num_interop_threads(2)
 
 # Set global deterministic random seeds for rigorous reproducibility
-random.seed(2024)
-torch.manual_seed(2024)
-torch.cuda.manual_seed_all(2024)
+random.seed(2022)
+torch.manual_seed(2022)
+torch.cuda.manual_seed_all(2022)
 torch.backends.cudnn.deterministic = True
 torch.backends.cudnn.benchmark = False
 
@@ -99,7 +99,7 @@ def main(method_name=None):
 
     with open(result_file, "w", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow(["round", "accuracy", "round_time_seconds"])
+        writer.writerow(["round", "accuracy", "round_time_seconds", "forgetting_measure"])
 
         # Execute training cycles across all federation execution rounds
         for round_num in range(1, NUM_ROUNDS + 1):
@@ -132,6 +132,16 @@ def main(method_name=None):
 
             accuracy_history.append(class_accuracies)
 
+             # Calculate forgetting up to current round
+            if len(accuracy_history) >= 2:
+                current_forgetting = calculate_forgetting(
+                    accuracy_history
+                )
+            else:
+                current_forgetting = 0.0
+
+            round_time = time.perf_counter() - round_start
+
             # Track milestone convergence requirements against metric targets
             if target_round is None and accuracy >= target_accuracy:
                 target_round = round_num
@@ -141,18 +151,31 @@ def main(method_name=None):
                 )
 
             # Record metrics to csv tracking file log
-            writer.writerow([round_num, accuracy, round_time])
+            writer.writerow([round_num, accuracy, round_time, current_forgetting])
             file.flush()
 
             print(
                 f"Round {round_num}/{NUM_ROUNDS} "
                 f"- Generalization Accuracy: {accuracy:.4f} "
+                f"- Forgetting: {current_forgetting:.4f} "
                 f"- Duration: {round_time:.2f}s"
             )
 
-    forgetting = calculate_forgetting(accuracy_history)
+    # forgetting = calculate_forgetting(accuracy_history)
 
-    print(f"Forgetting Measure (F): {forgetting:.4f}")
+    # print(f"Forgetting Measure (F): {forgetting:.4f}")
+
+    # Save final trained global model for t-SNE visualization
+    os.makedirs("checkpoints", exist_ok=True)
+
+    checkpoint_path = (
+        f"checkpoints/{config.DATASET_NAME.lower()}_"
+        f"{config.METHOD_NAME.lower()}_final.pth"
+    )
+
+    torch.save(server.model.state_dict(), checkpoint_path)
+
+    print(f"Final model saved at: {checkpoint_path}")
 
     total_time = time.perf_counter() - experiment_start
 
