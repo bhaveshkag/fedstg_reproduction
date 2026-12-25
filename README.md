@@ -104,6 +104,18 @@ pip install -r requirements.txt
 | **FedAKD (Ours)** | **16** | **18** | **25** | **43** | **49** | 100 |
 | **FedSTG (Ours)** | **16** | **18** | **25** | **43** | **49** | — |
 
+
+---
+
+## 🎨 Feature Space Visualization (t-SNE)
+
+t-SNE projection of learned client representations on MNIST showing tighter intra-class clustering and reduced feature drift under **FedSTG**:
+
+<p align="center">
+  <img src="results/tsne/fedstg_mnist_tsne.png" width="75%" alt="FedSTG MNIST t-SNE Visualization">
+</p>
+
+
 ---
 
 ## 📖 Citation
@@ -121,5 +133,5 @@ If you use this codebase in your research, please cite the original paper:
 
 ## 👤 Author
 **Bhavesh Kag**  
-- GitHub: [@bhaveshkag](https://github.com)
-- LinkedIn: [Bhavesh Kag](https://linkedin.com)
+- GitHub: [@bhaveshkag](https://github.com/bhaveshkag)
+- LinkedIn: [Bhavesh Kag](https://www.linkedin.com/in/bhavesh-kag-66b07425b/)
